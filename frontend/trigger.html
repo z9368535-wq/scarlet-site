@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerar Trigger - Scarlet</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Canvas para partículas -->
+  <canvas id="particles-canvas"></canvas>
+  
+  <!-- Background com efeitos únicos -->
+  <div class="scarlet-bg">
+    <div class="grid-overlay"></div>
+    <div class="energy-lines"></div>
+    <div class="floating-elements"></div>
+  </div>
+  
+  <!-- Header clean -->
+  <header class="scarlet-header">
+    <div class="container">
+      <div class="logo-section">
+        <span class="logo-text">SCARLET</span>
+        <span class="subtitle-text">MOD MENU FIVEM</span>
+      </div>
+      
+      <div class="header-controls">
+        <button class="control-btn" onclick="toggleMenu()">
+          <i class="fas fa-gamepad"></i>
+        </button>
+        <div class="menu-popup" id="menuPopup">
+          <div class="popup-content">
+            <h4>Scarlet Menu</h4>
+            <p>O mod menu mais avançado para FiveM</p>
+            <div class="popup-features">
+              <span class="feature-tag">500+ Recursos</span>
+              <span class="feature-tag">99% Proteção</span>
+              <span class="feature-tag">24/7 Suporte</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- User Dropdown -->
+        <div class="user-dropdown" id="userDropdown">
+          <button class="user-btn" onclick="toggleUserDropdown()">
+            <div class="user-avatar" id="userAvatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <span class="user-name" id="userName">Não Logado</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-content" id="dropdownContent">
+              <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Trigger Generator Section -->
+    <section class="trigger-section">
+      <div class="container">
+        <div class="trigger-container">
+          <div class="trigger-header">
+            <h1 class="trigger-title">
+              <i class="fas fa-code"></i>
+              Gerador de Trigger
+            </h1>
+            <p class="trigger-subtitle">Crie triggers personalizados para seu servidor FiveM</p>
+          </div>
+          
+          <div class="trigger-content">
+            <!-- Formulário à esquerda -->
+            <div class="trigger-form">
+              <div class="form-group">
+                <label for="cityName" class="form-label">
+                  <i class="fas fa-city"></i>
+                  Nome da Cidade
+                </label>
+                <input type="text" id="cityName" class="form-input" placeholder="Digite o nome da cidade">
+              </div>
+              
+              <div class="form-group">
+                <label for="param1" class="form-label">
+                  <i class="fas fa-cog"></i>
+                  Parâmetro 1
+                </label>
+                <input type="text" id="param1" class="form-input" placeholder="Digite o parâmetro 1">
+              </div>
+              
+              <div class="form-group">
+                <label for="param2" class="form-label">
+                  <i class="fas fa-cog"></i>
+                  Parâmetro 2
+                </label>
+                <input type="text" id="param2" class="form-input" placeholder="Digite o parâmetro 2">
+              </div>
+              
+              <div class="checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="advancedTrigger" class="checkbox-input">
+                  <span class="checkbox-custom"></span>
+                  <span class="checkbox-text">Trigger Avançada</span>
+                </label>
+              </div>
+              
+              <div class="advanced-options" id="advancedOptions">
+                <div class="form-group">
+                  <label for="repetitions" class="form-label">
+                    <i class="fas fa-repeat"></i>
+                    Número de Repetições
+                  </label>
+                  <input type="number" id="repetitions" class="form-input" placeholder="Digite o número de repetições">
+                </div>
+                
+                <div class="form-group">
+                  <label for="interval" class="form-label">
+                    <i class="fas fa-clock"></i>
+                    Intervalo (ms)
+                  </label>
+                  <input type="number" id="interval" class="form-input" placeholder="Digite o intervalo em milissegundos">
+                </div>
+              </div>
+              
+              <button class="trigger-btn" id="createTrigger" onclick="createTrigger()">
+                <i class="fas fa-plus"></i>
+                <span>Criar Trigger</span>
+              </button>
+            </div>
+            
+            <!-- Resultado do Trigger à direita -->
+            <div class="trigger-result" id="triggerResult">
+              <div class="result-header">
+                <h3>Trigger Gerado</h3>
+                <button class="copy-btn" onclick="copyTrigger()">
+                  <i class="fas fa-copy"></i>
+                  Copiar
+                </button>
+              </div>
+              <div class="code-container">
+                <pre class="code-block" id="generatedCode"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notificação -->
+  <div class="notification" id="notification">
+    <div class="notification-content">
+      <i class="notification-icon"></i>
+      <span class="notification-text"></span>
+    </div>
+  </div>
+
+  <script src="updates-config.js"></script>
+  <script src="script.js"></script>
+  <script src="trigger.js"></script>
+</body>
+</html>

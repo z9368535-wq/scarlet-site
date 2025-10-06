@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scarlet - Request Access</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Canvas para partículas -->
+  <canvas id="particles-canvas"></canvas>
+  
+  <!-- Background com efeitos únicos -->
+  <div class="scarlet-bg">
+    <div class="grid-overlay"></div>
+    <div class="energy-lines"></div>
+    <div class="floating-elements"></div>
+  </div>
+  
+  <div class="register-container">
+    <div class="login-header">
+      <div class="login-logo">
+        <div class="logo-core">
+          <div class="logo-inner"></div>
+          <div class="logo-pulse"></div>
+        </div>
+        <span class="logo-text">SCARLET</span>
+      </div>
+      <div class="login-subtitle">REQUEST ACCESS</div>
+    </div>
+    
+    <form id="registerForm">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="Nome de usuário" id="username" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Senha" id="password" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-key"></i>
+        <input type="text" placeholder="Chave de Licença" id="licenseKey" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Email (opcional)" id="email" />
+      </div>
+      <button type="submit" class="scarlet-btn primary large">
+        <div class="btn-content">
+          <i class="fas fa-user-plus"></i>
+          <span>Registrar</span>
+        </div>
+        <div class="btn-glow"></div>
+      </button>
+    </form>
+    
+    <p id="registerMessage"></p>
+    <p class="login-link">Already have access? <a href="login.html">Login</a></p>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const licenseKey = document.getElementById('licenseKey').value;
+      const email = document.getElementById('email').value;
+      const messageEl = document.getElementById('registerMessage');
+      const submitBtn = document.querySelector('button[type="submit"]');
+      
+      // Desabilitar botão e mostrar loading
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<div class="btn-content"><i class="fas fa-spinner fa-spin"></i><span>Registrando...</span></div>';
+      
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ username, password, licenseKey, email }),
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          messageEl.textContent = 'Registro realizado com sucesso!';
+          messageEl.style.color = '#00ff00';
+          
+          // Salvar dados do usuário
+          localStorage.setItem('scarlet_user', JSON.stringify({ username }));
+          localStorage.setItem('scarlet_token', data.token);
+          
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+        } else {
+          messageEl.textContent = data.message;
+          messageEl.style.color = '#ff0000';
+        }
+      } catch (error) {
+        console.error('Erro no registro:', error);
+        messageEl.textContent = 'Erro de conexão. Tente novamente.';
+        messageEl.style.color = '#ff0000';
+      } finally {
+        // Reabilitar botão
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<div class="btn-content"><i class="fas fa-user-plus"></i><span>Registrar</span></div><div class="btn-glow"></div>';
+      }
+    });
+  </script>
+</body>
+</html>

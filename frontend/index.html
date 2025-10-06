@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scarlet - Mod Menu FiveM</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Canvas para partículas -->
+  <canvas id="particles-canvas"></canvas>
+  
+  <!-- Background com efeitos únicos -->
+  <div class="scarlet-bg">
+    <div class="grid-overlay"></div>
+    <div class="energy-lines"></div>
+    <div class="floating-elements"></div>
+  </div>
+  
+  <!-- Header clean -->
+  <header class="scarlet-header">
+    <div class="container">
+      <div class="logo-section">
+        <span class="logo-text">SCARLET</span>
+        <span class="subtitle-text">MOD MENU FIVEM</span>
+      </div>
+      
+      <div class="header-controls">
+        <button class="control-btn" onclick="toggleMenu()">
+          <i class="fas fa-gamepad"></i>
+        </button>
+        <div class="menu-popup" id="menuPopup">
+          <div class="popup-content">
+            <h4>Scarlet Menu</h4>
+            <p>O mod menu mais avançado para FiveM</p>
+            <div class="popup-features">
+              <span class="feature-tag">500+ Recursos</span>
+              <span class="feature-tag">99% Proteção</span>
+              <span class="feature-tag">24/7 Suporte</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- User Dropdown -->
+        <div class="user-dropdown" id="userDropdown">
+          <button class="user-btn" onclick="toggleUserDropdown()">
+            <div class="user-avatar" id="userAvatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <span class="user-name" id="userName">Não Logado</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-content" id="dropdownContent">
+              <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section Clean -->
+    <section class="scarlet-hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="title-line">SCARLET</span>
+            <span class="title-line highlight">MOD MENU</span>
+          </h1>
+          
+          <p class="hero-description">
+            O mod menu mais avançado para FiveM
+          </p>
+          
+          <div class="hero-actions">
+            <button class="scarlet-btn primary large" onclick="purchaseNow()">
+              <div class="btn-content">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Comprar Agora</span>
+              </div>
+              <div class="btn-glow"></div>
+            </button>
+            <button class="scarlet-btn secondary large" onclick="generateTrigger()">
+              <div class="btn-content">
+                <i class="fas fa-code"></i>
+                <span>Gerar Trigger</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Preview do Menu Clean -->
+        <div class="menu-preview">
+          <div class="preview-container">
+            <div class="menu-image-container">
+              <img src="menu-preview.jpg" alt="Scarlet Menu Preview" class="menu-image" id="menuImage">
+              <div class="zoom-overlay" id="zoomOverlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="features-grid">
+          <!-- Notas de Atualização -->
+          <div class="feature-card updates-card" data-animate="slide-up">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-sync-alt"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>Notas de Atualização</h3>
+              <div class="update-date" id="updateDate">15 de Janeiro de 2025</div>
+              <div class="updates-list" id="updatesList">
+                <!-- As atualizações serão carregadas via JavaScript -->
+              </div>
+            </div>
+          </div>
+          
+          
+          <!-- Preços -->
+          <div class="feature-card pricing-card" data-animate="slide-up" data-delay="100">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-tags"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>Preços</h3>
+              <div class="pricing-options">
+                <div class="price-option">
+                  <div class="price-title">Semanal</div>
+                  <div class="price-value">R$ 25,00</div>
+                  <div class="price-features">Duração de 7 dias</div>
+                </div>
+                <div class="price-option">
+                  <div class="price-title">Mensal</div>
+                  <div class="price-value">R$ 45,00</div>
+                  <div class="price-features">Duração de 30 dias</div>
+                </div>
+                <div class="price-option">
+                  <div class="price-title">Lifetime</div>
+                  <div class="price-value">R$ 150,00</div>
+                  <div class="price-features">Nunca expira</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="updates-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "scarlet-site",
+  "version": "1.0.0",
+  "description": "Scarlet Mod Menu - FiveM",
+  "main": "server-simple.js",
+  "scripts": {
+    "start": "node server-simple.js",
+    "dev": "node server-simple.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["fivem", "mod-menu", "scarlet"],
+  "author": "Scarlet Team",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}
